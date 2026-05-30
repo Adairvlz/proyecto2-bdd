@@ -3,20 +3,19 @@ import { createContext, useContext, useState } from 'react';
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-    const [usuario, setUsuario] = useState({
-        nombre: 'Administrador Celtics',
-        rol: 'admin'
+    const [usuario, setUsuario] = useState(() => {
+        const guardado = localStorage.getItem('usuario');
+        return guardado ? JSON.parse(guardado) : null;
     });
+
+    const login = (usuarioData) => {
+        setUsuario(usuarioData);
+        localStorage.setItem('usuario', JSON.stringify(usuarioData));
+    };
 
     const logout = () => {
         setUsuario(null);
-    };
-
-    const login = () => {
-        setUsuario({
-            nombre: 'Administrador Celtics',
-            rol: 'admin'
-        });
+        localStorage.removeItem('usuario');
     };
 
     return (

@@ -5,7 +5,7 @@ services:
     restart: always
     environment:
       POSTGRES_DB: celtics_store
-      POSTGRES_USER: proy2
+      POSTGRES_USER: proy3
       POSTGRES_PASSWORD: secret
     ports:
       - "5433:5432"
@@ -13,6 +13,8 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - ./database/schema.sql:/docker-entrypoint-initdb.d/1_schema.sql
       - ./database/seed.sql:/docker-entrypoint-initdb.d/2_seed.sql
+      - ./database/roles.sql:/docker-entrypoint-initdb.d/3_roles.sql
+      - ./database/procedures.sql:/docker-entrypoint-initdb.d/4_procedures.sql
 
   backend:
     build:
